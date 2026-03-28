@@ -1,0 +1,41 @@
+# ── Environment & API Keys ──────────────────
+.env
+*.env
+.env.local
+.env.production
+
+# ── Model files (terlalu besar untuk GitHub) ─
+backend/models/*.pth
+backend/models/*.pt
+backend/models/*.bin
+
+# ── Python ──────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+venv/
+.venv/
+env/
+*.egg-info/
+dist/
+build/
+.Python
+
+# ── VS Code ──────────────────────────────────
+.vscode/
+*.code-workspace
+
+# ── OS files ─────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Logs ─────────────────────────────────────
+*.log
+
+venv/
+*/venv/
+__pycache__/
+*.pyc
+.env

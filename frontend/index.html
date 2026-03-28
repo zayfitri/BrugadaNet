@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrugadaNet - AI ECG Analysis</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<nav>
+  <a class="nav-brand" href="#">
+    <div class="nav-logo">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M2 10 L5 10 L7 6 L9 14 L11 8 L13 12 L15 10 L18 10" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <span class="nav-title">BrugadaNet</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#analyzer">Analyzer</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#analyzer" class="nav-cta">Try Now</a></li>
+  </ul>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        AI-Powered Cardiac Analysis
+      </div>
+      <h1 class="hero-heading">
+        Detecting <em>Brugada Syndrome</em> from ECG Signals
+      </h1>
+      <p class="hero-desc">
+        A deep learning system combining CNN, MobileViT, and Vision Transformer architectures to assist clinicians in rapid, interpretable ECG classification — reducing diagnostic delays in emergency care.
+      </p>
+      <div class="hero-buttons">
+        <button class="btn-primary" onclick="document.getElementById('analyzer').scrollIntoView({behavior:'smooth'})">Analyze ECG</button>
+        <button class="btn-secondary" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Learn More</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">363</span>
+          <span class="stat-label">ECG Subjects</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">≥90%</span>
+          <span class="stat-label">Target AUC</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">4</span>
+          <span class="stat-label">DL Architectures</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero ECG Visual Card -->
+    <div class="hero-ecg-card">
+      <div class="ecg-card-header">
+        <span class="ecg-card-title">Lead II — ECG Signal</span>
+        <span class="ecg-status">
+          <div class="ecg-status-dot"></div>
+          Live analysis
+        </span>
+      </div>
+      <div class="ecg-body">
+        <div class="ecg-svg-wrap">
+          <svg viewBox="0 0 400 80" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+            <line x1="0" y1="40" x2="400" y2="40" stroke="#1e3a5f" stroke-width="0.5"/>
+            <line x1="0" y1="20" x2="400" y2="20" stroke="#1e3a5f" stroke-width="0.3"/>
+            <line x1="0" y1="60" x2="400" y2="60" stroke="#1e3a5f" stroke-width="0.3"/>
+            <path d="M0 40 L25 40 L30 38 L35 36 L40 42 L42 44 L44 10 L47 46 L52 42 L60 40
+                     L85 40 L90 38 L95 36 L100 42 L102 44 L104 10 L107 46 L112 42 L120 40
+                     L145 40 L150 38 L155 36 L160 42 L162 44 L164 10 L167 46 L172 42 L180 40
+                     L205 40 L210 38 L215 36 L220 42 L222 44 L224 10 L227 46 L232 42 L240 40
+                     L265 40 L270 38 L275 36 L280 42 L282 44 L284 10 L287 46 L292 42 L300 40
+                     L325 40 L330 38 L335 36 L340 42 L342 44 L344 10 L347 46 L352 42 L400 40"
+              stroke="#4fc3f7" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+            <rect x="38" y="5" width="20" height="45" fill="#ff9800" opacity="0.08" rx="2"/>
+            <rect x="98" y="5" width="20" height="45" fill="#ff9800" opacity="0.08" rx="2"/>
+          </svg>
+        </div>
+        <div class="ecg-metrics">
+          <div class="ecg-metric">
+            <div class="ecg-metric-label">Heart Rate</div>
+            <div class="ecg-metric-value">72 <span style="font-size:11px;color:var(--gray-400)">bpm</span></div>
+          </div>
+          <div class="ecg-metric">
+            <div class="ecg-metric-label">QRS Width</div>
+            <div class="ecg-metric-value">118 <span style="font-size:11px;color:var(--gray-400)">ms</span></div>
+          </div>
+          <div class="ecg-metric">
+            <div class="ecg-metric-label">ST Elevation</div>
+            <div class="ecg-metric-value" style="color:#e65100;">+2.1 <span style="font-size:11px;">mm</span></div>
+          </div>
+        </div>
+        <div class="ecg-result-bar">
+          <span class="result-label">Classification</span>
+          <span class="result-badge">Brugada Pattern</span>
+          <span class="result-conf">Conf: 87.4%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ANALYZER ===================== -->
+<section id="analyzer">
+  <div class="section-inner">
+    <div class="section-tag">ECG Analyzer</div>
+    <h2 class="section-heading">Upload & Analyze Your ECG</h2>
+    <p class="section-sub">Upload an ECG file or image and receive an AI-powered classification with interpretability insights in seconds.</p>
+
+    <div class="analyzer-grid">
+
+      <!-- Left: Upload + Controls -->
+      <div>
+        <div class="upload-zone" id="upload-zone" onclick="document.getElementById('file-input').click()">
+          <div class="upload-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 16V8M12 8L9 11M12 8L15 11" stroke="#1565c0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M3 16.5V18.75C3 19.993 4.007 21 5.25 21H18.75C19.993 21 21 19.993 21 18.75V16.5" stroke="#1565c0" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="upload-title">Drop ECG file here</div>
+          <div class="upload-desc">Supports ECG images and signal files from the PhysioNet dataset or standard clinical exports.</div>
+          <div class="upload-formats">
+            <span class="format-tag">PNG</span>
+            <span class="format-tag">JPEG</span>
+            <span class="format-tag">CSV</span>
+            <span class="format-tag">MAT</span>
+            <span class="format-tag">DAT</span>
+          </div>
+          <div class="file-info" id="file-info"></div>
+        </div>
+        <input type="file" id="file-input" accept=".png,.jpg,.jpeg,.csv,.mat,.dat">
+
+        <div class="analyzer-controls">
+          <div class="control-group">
+            <label class="control-label">Select Model Architecture</label>
+            <select class="model-select" id="model-select">
+              <option value="mobilenetv4">MobileNetV4 Conv Small</option>
+              <option value="mobilevit">MobileViT (CNN-Transformer)</option>
+              <option value="vit">Vision Transformer (ViT Base)</option>
+            </select>
+          </div>
+          <button class="analyze-btn" id="analyze-btn" disabled onclick="runAnalysis()">Analyze ECG Signal</button>
+        </div>
+      </div>
+
+      <!-- Right: Results Panel -->
+      <div class="results-panel">
+        <div class="results-header">
+          <span class="results-title">Analysis Results</span>
+          <span id="result-tag" style="font-size:11px;color:var(--gray-400);">Awaiting input</span>
+        </div>
+        <div class="results-body">
+
+          <!-- Idle State -->
+          <div class="idle-state" id="idle-state">
+            <div class="idle-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M2 10 L5 10 L7 6 L9 14 L11 8 L13 12 L15 10 L18 10" stroke="#94a3b8" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="idle-text">Upload an ECG file to see classification results and interpretability analysis here.</div>
+          </div>
+
+          <!-- Loading State -->
+          <div class="loading-state" id="loading-state">
+            <div class="spinner"></div>
+            <div class="loading-text" id="loading-text">Preprocessing signal...</div>
+          </div>
+
+          <!-- Error State -->
+          <div class="error-state" id="error-state" style="display:none;">
+            <div class="error-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <circle cx="10" cy="10" r="7" stroke="#e53935" stroke-width="1.5" fill="none"/>
+                <path d="M10 7v4M10 13.5v.5" stroke="#e53935" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="error-title">Analisis Gagal</div>
+            <div class="error-message" id="error-message">Terjadi kesalahan saat memproses ECG.</div>
+            <div class="error-hint">Pastikan backend Flask berjalan di <code>localhost:5000</code> dan file model .pth tersedia.</div>
+          </div>
+
+          <!-- Result State -->
+          <div class="result-state" id="result-state">
+            <div class="diagnosis-banner" id="diag-banner">
+              <div class="diag-icon" id="diag-icon">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path d="M10 3C6.134 3 3 6.134 3 10s3.134 7 7 7 7-3.134 7-7-3.134-7-7-7zm0 10.5l-3.5-3.5 1.06-1.06L10 11.38l4.44-4.44L15.5 8 10 13.5z" fill="#2e7d32"/>
+                </svg>
+              </div>
+              <div>
+                <div class="diag-label" id="diag-label">Prediction</div>
+                <div class="diag-value" id="diag-value">—</div>
+              </div>
+            </div>
+
+            <div class="conf-section">
+              <div class="conf-label-row">
+                <span class="conf-label">Brugada Syndrome probability</span>
+                <span class="conf-value" id="conf-brugada">—</span>
+              </div>
+              <div class="conf-bar"><div class="conf-fill" id="fill-brugada" style="width:0%;background:#e65100;"></div></div>
+
+              <div class="conf-label-row">
+                <span class="conf-label">Normal ECG probability</span>
+                <span class="conf-value" id="conf-normal">—</span>
+              </div>
+              <div class="conf-bar"><div class="conf-fill" id="fill-normal" style="width:0%;background:#2e7d32;"></div></div>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <div class="metric-card-label">Accuracy</div>
+                <div class="metric-card-value" id="m-acc">—</div>
+                <div class="metric-card-sub">Model overall</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-card-label">AUC Score</div>
+                <div class="metric-card-value" id="m-auc">—</div>
+                <div class="metric-card-sub">ROC curve</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-card-label">Sensitivity</div>
+                <div class="metric-card-value" id="m-sens">—</div>
+                <div class="metric-card-sub">Recall</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-card-label">Specificity</div>
+                <div class="metric-card-value" id="m-spec">—</div>
+                <div class="metric-card-sub">True neg. rate</div>
+              </div>
+            </div>
+
+            <div class="explanation-box" id="explanation-box"></div>
+            <p class="disclaimer">This system is for research and educational use only. It does not constitute medical advice. Always consult a qualified cardiologist for clinical decisions.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <div class="about-big-card">
+          <h3>Multi-Architecture Deep Learning</h3>
+          <p>This study evaluates three deep learning paradigms on 12-lead ECG signals from the PhysioNet Brugada-HUCA dataset, comparing their classification performance and clinical interpretability.</p>
+          <div class="arch-tags">
+            <span class="arch-tag">MobileNetV4 Conv Small</span>
+            <span class="arch-tag">MobileViT</span>
+            <span class="arch-tag">ViT Base</span>
+            <span class="arch-tag">Grad-CAM</span>
+            <span class="arch-tag">Claude API</span>
+          </div>
+        </div>
+        <div class="about-mini-card">
+          <div class="mini-card-label">Dataset</div>
+          <div class="mini-card-value">363 subjects</div>
+        </div>
+      </div>
+
+      <div class="about-text">
+        <div class="section-tag">About This Project</div>
+        <h2 class="section-heading">AI for Early Brugada Detection</h2>
+        <p style="color:var(--gray-600);font-size:16px;line-height:1.7;font-weight:300;">Brugada Syndrome is an inherited arrhythmia associated with sudden cardiac death. ECG patterns are often subtle and intermittent, making manual interpretation error-prone even for experienced clinicians.</p>
+        <ul class="feature-list">
+          <li>
+            <div class="feature-icon">
+              <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.5l3 3 5-5" stroke="#00897b" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            Bandpass filtering (0.5–40 Hz) dan wavelet denoising untuk preprocessing sinyal
+          </li>
+          <li>
+            <div class="feature-icon">
+              <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.5l3 3 5-5" stroke="#00897b" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            SMOTE oversampling untuk menangani ketidakseimbangan kelas (76 Brugada vs 287 normal)
+          </li>
+          <li>
+            <div class="feature-icon">
+              <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.5l3 3 5-5" stroke="#00897b" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            Penjelasan visual via Grad-CAM untuk semua arsitektur model
+          </li>
+          <li>
+            <div class="feature-icon">
+              <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.5l3 3 5-5" stroke="#00897b" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            Interpretasi klinis otomatis via Claude AI (LLM)
+          </li>
+          <li>
+            <div class="feature-icon">
+              <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.5l3 3 5-5" stroke="#00897b" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            Decision support tool — dirancang untuk membantu, bukan menggantikan, penilaian klinis
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TEAM ===================== -->
+<section id="team">
+  <div class="section-inner">
+    <div class="section-tag" style="text-align:center;">The Team</div>
+    <h2 class="section-heading" style="text-align:center;">Meet the Researchers</h2>
+    <p class="section-sub" style="text-align:center;margin-left:auto;margin-right:auto;">A multidisciplinary team combining expertise in machine learning, cardiology, and clinical informatics.</p>
+
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar" style="background-image: url('img/foto-yunnifa.jpeg'); background-size: cover; background-position: center;"></div>
+        <div class="team-name">Yunnifa Nur Lailli</div>
+        <div class="team-role">Lead ML Engineer</div>
+        <span class="team-focus">Deep Learning</span>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background-image: url('img/foto-tiara.png'); background-size: cover; background-position: center;"></div>
+        <div class="team-name">Tiara Cahyadien Syifa Hernowo</div>
+        <div class="team-role">Healthcare Consultant</div>
+        <span class="team-focus">ECG Processing</span>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background-image: url('img/foto-isnaini.png'); background-size: cover; background-position: center;"></div>
+        <div class="team-name">Isnaini Zayyana Fitri</div>
+        <div class="team-role">Web & Interface</div>
+        <span class="team-focus">UX / Frontend</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="footer-brand">BrugadaNet</div>
+  <div class="footer-sub">PhysioNet Brugada-HUCA · Deep Learning ECG Classification · 2026</div>
+  <div class="footer-note">This platform is developed for research and academic purposes. It is not a certified medical device and should not be used as a substitute for professional clinical evaluation.</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
