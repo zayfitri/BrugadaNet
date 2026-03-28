@@ -63,6 +63,7 @@ pip install -r requirements.txt
 > ⚠️ File `.pth` tidak ikut ter-upload ke GitHub karena ukurannya besar. Download secara terpisah lalu taruh di folder `backend/models/`.
 
 Link Drive Model Dapat di akses melalui: 
+
 https://drive.google.com/drive/folders/1rEiXTtr3sYVOCEmilejUPPLEsI-5gy4u?usp=sharing
 
 ```
@@ -145,20 +146,6 @@ User upload file ECG (PNG / CSV)
 | ViT Base | `vit.pth` | 83.8% | 0.776 | 89.7% | 62.5% |
 
 Dataset: **PhysioNet Brugada-HUCA** — 363 subjek (76 Brugada, 287 Normal)
-
----
-
-## 🛠️ Troubleshooting
-
-| Problem | Solusi |
-|---------|--------|
-| `FileNotFoundError: models/xxx.pth` | Pastikan file `.pth` sudah ada di `backend/models/` dengan nama yang tepat |
-| `CORS error` di browser | Pastikan backend berjalan di port 5000 |
-| `Module not found: timm` | Jalankan `pip install timm` di dalam virtual environment |
-| `state_dict mismatch` | `strict=False` sudah aktif, cek log terminal untuk detail |
-| Groq API tidak merespons | Cek `GROQ_API_KEY` di `.env`, atau biarkan pakai teks mock |
-| CSV tidak terbaca | Pastikan CSV berisi nilai numerik, satu nilai per baris |
-| Tombol Analyze tidak aktif | Pastikan file sudah ter-upload ke zona upload terlebih dahulu |
 
 ---
 
