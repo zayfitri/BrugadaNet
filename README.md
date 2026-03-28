@@ -9,20 +9,20 @@
 ```
 brugadanet/
 ├── backend/
-│   ├── app.py                      ← Flask server utama
-│   ├── requirements.txt            ← Dependensi Python
-│   ├── .env.example                ← Template environment variables
-│   ├── .env                        ← ⚠️ JANGAN di-commit! (berisi API key)
-│   └── models/                     ← ⚠️ Taruh file .pth di sini!
+│   ├── app.py                      
+│   ├── requirements.txt            
+│   ├── .env.example                
+│   ├── .env                        
+│   └── models/                     
 │       ├── mobilenetv4_conv_small.pth
 │       ├── mobilevit.pth
 │       └── vit.pth
 └── frontend/
-    ├── index.html                  ← Halaman utama
-    ├── script.js                   ← JS yang terhubung ke backend
-    ├── style.css                   ← CSS utama
-    ├── style-additions.css         ← CSS tambahan (error state)
-    └── img/                        ← Foto tim
+    ├── index.html                  
+    ├── script.js                   
+    ├── style.css                   
+    ├── style-additions.css         
+    └── img/                        
         ├── foto-yunnifa.jpeg
         ├── foto-tiara.png
         └── foto-isnaini.png
@@ -62,13 +62,16 @@ pip install -r requirements.txt
 
 > ⚠️ File `.pth` tidak ikut ter-upload ke GitHub karena ukurannya besar. Download secara terpisah lalu taruh di folder `backend/models/`.
 
+Link Drive Model Dapat di akses melalui: 
+https://drive.google.com/drive/folders/1rEiXTtr3sYVOCEmilejUPPLEsI-5gy4u?usp=sharing
+
 ```
 backend/models/mobilenetv4_conv_small.pth
 backend/models/mobilevit.pth
 backend/models/vit.pth
 ```
-
 Nama file **harus persis sama** seperti di atas.
+
 
 ### 4. Setup Environment Variables
 
@@ -93,18 +96,9 @@ GROQ_API_KEY=gsk_xxxxxxxxxxxxxxxx
 python app.py
 ```
 
-Output yang diharapkan:
-
-```
-[BrugadaNet] Device    : cpu
-[BrugadaNet] Models dir: /path/to/backend/models
-[BrugadaNet] Groq API  : OK
- * Running on http://0.0.0.0:5000
-```
-
 ### 6. Jalankan Frontend
 
-Buka `frontend/index.html` di browser. Cara termudah:
+Buka `frontend/index.html` di browser:
 
 **Opsi A — VS Code Live Server:**
 - Install extension "Live Server" di VS Code
@@ -171,10 +165,13 @@ Dataset: **PhysioNet Brugada-HUCA** — 363 subjek (76 Brugada, 287 Normal)
 ## ⚠️ Disclaimer
 
 > Sistem ini dikembangkan **hanya untuk keperluan riset dan akademik**.
-> Bukan pengganti diagnosis klinis oleh kardiologis profesional.
+> Tidak digunakan pengganti diagnosis klinis oleh profesional.
 > Jangan gunakan sebagai acuan medis tanpa evaluasi dokter spesialis.
 
 ---
+
+## Link Google Collab Model Training
+https://colab.research.google.com/drive/1HqNCi_1jEFhyk05JhAr2mviJooCydtGv?usp=sharing
 
 ## 👩‍💻 Tim
 
