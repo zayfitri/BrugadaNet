@@ -1,4 +1,4 @@
-# BrugadaNet — AI ECG Analysis for Brugada Syndrome Detection
+# BrugadaMed Assist:  Deep Learning ECG Models Analysis for Brugada Syndrome Detection
 
 > 🫀 Deep learning system untuk deteksi Brugada Syndrome dari sinyal ECG menggunakan MobileNetV4 Conv Small, MobileViT, dan Vision Transformer — dilengkapi visualisasi Grad-CAM dan interpretasi klinis otomatis via LLM.
 
